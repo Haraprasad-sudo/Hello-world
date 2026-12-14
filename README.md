@@ -1,3 +1,5 @@
+
+#{createAssessmentService.builder().applyWorkflowVariables(flowableHelper.getVariables(execution)).build()}"
 @Jexl31
 function createAttestationCampaigns(campaignId) {
 
