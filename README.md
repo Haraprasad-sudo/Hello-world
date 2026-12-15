@@ -562,3 +562,30 @@ Caused by: org.flowable.common.engine.impl.javax.el.PropertyNotFoundException: C
 	at org.flowable.common.engine.impl.el.JuelExpression.getValue(JuelExpression.java:52)
 	... 274 more
 
+
+
+
+
+
+
+
+@Jexl31
+function createAndStartAssessment(createAssessmentService, instanceService, instanceId) {
+    var comp = instances.findById(instanceId);
+    var campaign = comp.complianceCampagain;
+    var obligation = comp.ca_linkedObligation;
+    var person = comp.ca_Rspnsblwnr;
+ 
+    var campaignLabel = campaign.label != null ? campaign.label : campaign.code;
+    var obligationLabel = obligation.name != null ? obligation.name : obligation.label;
+    var personLabel = person.label != null ? person.label : person.name;
+ 
+    return createAssessmentService.builder()
+        .assessmentType('PSComplianceAttestationAssessment')
+        .assessmentLabel(campaignLabel + " - " + obligationLabel + " - " + personLabel)
+        .campaignIdentity(campaign.objectId)
+        .startDate(bw.currentDate())
+        .endDate(bw.currentDate().plusDays(30))
+        .assessmentSubject(comp.objectId)
+        .build();
+}
